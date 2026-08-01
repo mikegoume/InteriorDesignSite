@@ -21,7 +21,6 @@ export default function Services() {
               display: 'flex',
               alignItems: 'center',
               gap: 28,
-              padding: '26px 0',
               borderBottom: '1px solid rgba(74,66,59,0.22)',
               transition: 'padding .5s cubic-bezier(.16,1,.3,1)',
             }}
@@ -29,12 +28,9 @@ export default function Services() {
             <div
               data-sthumb=""
               style={{
-                width: 0,
-                height: 0,
                 flexShrink: 0,
                 overflow: 'hidden',
                 transition: 'width .6s cubic-bezier(.16,1,.3,1),height .6s cubic-bezier(.16,1,.3,1),opacity .5s ease',
-                opacity: 0,
               }}
             >
               <div style={{ width: 200, height: 125 }}>

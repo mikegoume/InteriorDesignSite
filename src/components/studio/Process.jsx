@@ -13,7 +13,7 @@ export default function Process() {
       </div>
       <div data-reveal="" data-proc-row="" data-resp="proc" style={{ display: 'flex', gap: 16, height: '44vh', minHeight: 330 }}>
         {STUDIO_PROCESS.map((p) => (
-          <div key={p.num} data-proc="" style={{ position: 'relative', flex: 1, overflow: 'hidden', transition: 'flex .7s cubic-bezier(.16,1,.3,1)' }}>
+          <div key={p.num} data-proc="" style={{ position: 'relative', overflow: 'hidden', transition: 'flex .7s cubic-bezier(.16,1,.3,1)' }}>
             <img src={p.img} alt={p.ph} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             <div
               style={{
@@ -40,7 +40,7 @@ export default function Process() {
               }}
             >
               <span>{p.num}</span>
-              <span data-proc-tag="" style={{ opacity: 0, transition: 'opacity .5s ease' }}>
+              <span data-proc-tag="" style={{ transition: 'opacity .5s ease' }}>
                 {p.tag}
               </span>
             </div>
@@ -53,8 +53,6 @@ export default function Process() {
                   lineHeight: 1.75,
                   color: 'rgba(244,240,234,0.85)',
                   maxWidth: 330,
-                  opacity: 0,
-                  maxHeight: 0,
                   overflow: 'hidden',
                   transition: 'opacity .5s ease,max-height .6s cubic-bezier(.16,1,.3,1)',
                 }}

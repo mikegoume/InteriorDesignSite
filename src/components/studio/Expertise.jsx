@@ -21,7 +21,6 @@ export default function Expertise() {
                 position: 'absolute',
                 inset: 0,
                 background: 'linear-gradient(180deg,rgba(28,22,17,0) 40%,rgba(28,22,17,0.6) 100%)',
-                opacity: 1,
                 transition: 'opacity .6s ease',
                 pointerEvents: 'none',
               }}
@@ -32,7 +31,6 @@ export default function Expertise() {
                 position: 'absolute',
                 inset: 0,
                 background: 'rgba(28,22,17,0.55)',
-                opacity: 0,
                 transition: 'opacity .6s ease',
                 display: 'flex',
                 flexDirection: 'column',

@@ -62,19 +62,27 @@ button {
   transform: none;
 }
 
+/* Resting state for these lives here (not inline) so the :hover overrides below can
+   actually win the cascade — an inline style attribute always beats an external
+   stylesheet rule, hover or not. */
+[data-srow] { padding: 26px 0; }
 [data-srow]:hover { padding: 16px 0; }
+[data-sthumb] { width: 0; height: 0; opacity: 0; }
 [data-srow]:hover [data-sthumb] { width: 200px; height: 125px; opacity: 1; }
 [data-srow]:hover [data-arrow] { animation: arrowLoop .62s cubic-bezier(.5,0,.5,1); }
 
+[data-exp-scrim] { opacity: 1; }
+[data-exp-hover] { opacity: 0; }
 [data-exp]:hover [data-exp-hover] { opacity: 1; }
 [data-exp]:hover [data-exp-label] { opacity: 0; }
 [data-exp]:hover [data-exp-scrim] { opacity: 0; }
 
+[data-proc-row] [data-proc] { flex: 1; }
 [data-proc-row] [data-proc]:hover { flex: 2.1; }
+[data-proc-text] { opacity: 0; max-height: 0; }
 [data-proc-row] [data-proc]:hover [data-proc-text] { opacity: 1; max-height: 120px; }
+[data-proc-tag] { opacity: 0; }
 [data-proc-row] [data-proc]:hover [data-proc-tag] { opacity: 1; }
-
-[data-tbox]:hover { border-color: rgba(74,66,59,0.3); }
 
 @keyframes mq {
   from { transform: translateX(0); }
