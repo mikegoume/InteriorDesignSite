@@ -69,6 +69,7 @@ export default function Testimonials() {
               <button
                 key={t.name}
                 data-tbox=""
+                data-active={i === active || undefined}
                 onClick={() => pick(i)}
                 style={{
                   appearance: 'none',

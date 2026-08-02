@@ -16,6 +16,7 @@ export function useHeroPin({
     const section = sectionRef.current;
     const card = cardRef.current;
     if (!section || !card) return;
+    if (window.matchMedia("(max-width: 860px)").matches) return;
 
     const apply = () => {
       const rect = section.getBoundingClientRect();

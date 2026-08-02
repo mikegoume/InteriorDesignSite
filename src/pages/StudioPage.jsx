@@ -63,6 +63,7 @@ export default function StudioPage() {
 
       <section
         id="contact"
+        data-resp="contact"
         data-screen-label="Contact"
         style={{ padding: '0 26px 90px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(400px,1fr))', gap: 70, alignItems: 'start' }}
       >
