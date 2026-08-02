@@ -1,9 +1,17 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 // Drives the pinned/shrinking hero on the studio homepage: as the tall hero section
 // scrolls past, the full-bleed image card shrinks into a rounded card and the side
 // detail images slide in, before the section releases into the next one.
-export function useHeroPin({ sectionRef, cardRef, copyRef, scrimRef, torchRef, sideLRef, sideRRef }) {
+export function useHeroPin({
+  sectionRef,
+  cardRef,
+  copyRef,
+  scrimRef,
+  torchRef,
+  sideLRef,
+  sideRRef,
+}) {
   useEffect(() => {
     const section = sectionRef.current;
     const card = cardRef.current;
@@ -24,9 +32,14 @@ export function useHeroPin({ sectionRef, cardRef, copyRef, scrimRef, torchRef, s
       card.style.height = `${100 - (narrow ? 22 : 36) * eased}%`;
       card.style.borderRadius = `${2 + 4 * eased}px`;
 
-      if (copyRef?.current) copyRef.current.style.opacity = String(Math.max(0, 1 - eased * 3));
-      if (scrimRef?.current) scrimRef.current.style.opacity = String(Math.max(0.15, 1 - eased * 1.6));
-      if (torchRef?.current) torchRef.current.style.opacity = String(Math.max(0, 1 - eased * 3));
+      if (copyRef?.current)
+        copyRef.current.style.opacity = String(Math.max(0, 1 - eased * 3));
+      if (scrimRef?.current)
+        scrimRef.current.style.opacity = String(
+          Math.max(0.15, 1 - eased * 1.6),
+        );
+      if (torchRef?.current)
+        torchRef.current.style.opacity = String(Math.max(0, 1 - eased * 3));
 
       [
         [sideLRef, -1],
@@ -40,11 +53,11 @@ export function useHeroPin({ sectionRef, cardRef, copyRef, scrimRef, torchRef, s
     };
 
     apply();
-    window.addEventListener('scroll', apply, { passive: true });
-    window.addEventListener('resize', apply);
+    window.addEventListener("scroll", apply, { passive: true });
+    window.addEventListener("resize", apply);
     return () => {
-      window.removeEventListener('scroll', apply);
-      window.removeEventListener('resize', apply);
+      window.removeEventListener("scroll", apply);
+      window.removeEventListener("resize", apply);
     };
   }, [sectionRef, cardRef, copyRef, scrimRef, torchRef, sideLRef, sideRRef]);
 }

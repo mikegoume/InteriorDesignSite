@@ -10,14 +10,14 @@ const ctaStyle = {
 
 export default function Header() {
   const { pathname } = useLocation();
-  const hasContact = pathname === '/' || pathname === '/studio';
-  const onStudio = pathname === '/studio';
+  const hasContact = pathname === '/' || pathname === '/projects';
+  const onStudio = pathname === '/';
 
   return (
     <header
       data-resp="hdr"
       style={{
-        position: 'fixed',
+        position: 'absolute',
         top: 14,
         left: 0,
         right: 0,
@@ -34,11 +34,11 @@ export default function Header() {
       }}
     >
       <nav data-resp="hdrnav" style={{ display: 'flex', gap: 22 }}>
-        <Link to="/studio">Studio</Link>
-        <Link to="/">Projects</Link>
-        {onStudio ? <a href="#services">Υπηρεσίες</a> : <Link to="/studio#services">Υπηρεσίες</Link>}
+        <Link to="/">Studio</Link>
+        <Link to="/projects">Projects</Link>
+        {onStudio ? <a href="#services">Υπηρεσίες</a> : <Link to="/#services">Υπηρεσίες</Link>}
       </nav>
-      <Link to="/studio" style={{ fontSize: 12, letterSpacing: '0.16em' }}>
+      <Link to="/" style={{ fontSize: 12, letterSpacing: '0.16em' }}>
         interior studio
       </Link>
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -47,7 +47,7 @@ export default function Header() {
             Επικοινωνία
           </a>
         ) : (
-          <Link to="/studio#contact" style={ctaStyle}>
+          <Link to="/#contact" style={ctaStyle}>
             Επικοινωνία
           </Link>
         )}

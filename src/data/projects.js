@@ -133,7 +133,7 @@ export const PROJECT_DETAILS = {
     budget: '€180.000',
     servicesText: 'Πρόταση διακόσμησης & επίβλεψη',
     area: '140 m²',
-    gallery: [7, 5, 9, 6],
+    gallery: [7, 5, 9, 6, 4],
   },
   executive: {
     leadTitle: 'Χώροι εργασίας που εμπνέουν συνεργασία.',
@@ -145,7 +145,7 @@ export const PROJECT_DETAILS = {
     budget: '€2.1 εκατ.',
     servicesText: 'Μελέτη & επίβλεψη υλοποίησης',
     area: '480 m²',
-    gallery: [8, 10, 0, 2],
+    gallery: [8, 10, 0, 2, 1],
   },
   'modern-co-working': {
     leadTitle: 'Ένας κοινόχρηστος χώρος με προσωπικότητα.',
@@ -157,7 +157,7 @@ export const PROJECT_DETAILS = {
     budget: '€950.000',
     servicesText: 'Concept & σχεδιασμός χώρου',
     area: '620 m²',
-    gallery: [1, 4, 7, 10],
+    gallery: [1, 4, 7, 10, 3],
   },
   'luxury-villa': {
     leadTitle: 'Μια βίλα που αναπνέει το τοπίο της Μυκόνου.',
@@ -169,7 +169,7 @@ export const PROJECT_DETAILS = {
     budget: '€1.8 εκατ.',
     servicesText: 'Πρόταση διακόσμησης & επίβλεψη',
     area: '310 m²',
-    gallery: [9, 3, 8, 1],
+    gallery: [9, 3, 8, 1, 5],
   },
   'retail-experience': {
     leadTitle: 'Ένα κατάστημα σχεδιασμένο για την εμπειρία του πελάτη.',
@@ -181,7 +181,7 @@ export const PROJECT_DETAILS = {
     budget: '€420.000',
     servicesText: 'Σχεδιασμός χώρου & φωτισμός',
     area: '210 m²',
-    gallery: [2, 6, 10, 4],
+    gallery: [2, 6, 10, 4, 8],
   },
   'corporate-office': {
     leadTitle: 'Επαγγελματικοί χώροι που ισορροπούν τη σοβαρότητα με την άνεση.',
@@ -193,7 +193,7 @@ export const PROJECT_DETAILS = {
     budget: '€3.5 εκατ.',
     servicesText: 'Μελέτη & επίβλεψη',
     area: '600 m²',
-    gallery: [4, 7, 1, 9],
+    gallery: [4, 7, 1, 9, 6],
   },
   'serenity-villa': {
     leadTitle: 'Μια είσοδος που προετοιμάζει για ηρεμία.',
@@ -205,7 +205,7 @@ export const PROJECT_DETAILS = {
     budget: '€1.2 εκατ.',
     servicesText: 'Πρόταση διακόσμησης',
     area: '260 m²',
-    gallery: [3, 8, 2, 5],
+    gallery: [3, 8, 2, 5, 7],
   },
   'minimal-apartment': {
     leadTitle: 'Λιτότητα που δεν θυσιάζει την άνεση.',
@@ -217,6 +217,6 @@ export const PROJECT_DETAILS = {
     budget: '€95.000',
     servicesText: 'Διακόσμηση σαλονιού',
     area: '78 m²',
-    gallery: [6, 9, 3, 7],
+    gallery: [6, 9, 3, 7, 2],
   },
 };

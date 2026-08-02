@@ -8,8 +8,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<ProjectsPage />} />
-        <Route path="/studio" element={<StudioPage />} />
+        <Route path="/" element={<StudioPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/project/:slug" element={<ProjectPage />} />
         <Route path="*" element={<ComingSoon title="Δεν βρέθηκε" />} />
       </Routes>

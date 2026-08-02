@@ -30,7 +30,7 @@ export default function ComingSoon({ title }) {
         Αυτή η σελίδα είναι υπό κατασκευή.
       </p>
       <Link
-        to="/"
+        to="/projects"
         style={{
           marginTop: 12,
           padding: '12px 22px',

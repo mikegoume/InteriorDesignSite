@@ -16,7 +16,7 @@ import { useIntroCurtain } from '../hooks/useIntroCurtain';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
 import { useHashScroll } from '../hooks/useHashScroll';
-import { STUDIO_MARQUEE_ITEMS, STUDIO_CONTACT_FIELDS, STUDIO_BAND_IMAGE } from '../data/studio';
+import { STUDIO_MARQUEE_ITEMS, STUDIO_CONTACT_FIELDS } from '../data/studio';
 
 export default function StudioPage() {
   const curtainRef = useRef(null);
@@ -110,13 +110,7 @@ export default function StudioPage() {
 
       <Footer />
 
-      <div
-        data-band=""
-        data-screen-label="Closing image"
-        style={{ position: 'relative', width: '100%', aspectRatio: '32/9', minHeight: 220, overflow: 'hidden', background: '#E7E2DB' }}
-      >
-        <img src={STUDIO_BAND_IMAGE} alt="Κλείσιμο — ατμοσφαιρική λήψη" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-      </div>
+      
     </div>
   );
 }

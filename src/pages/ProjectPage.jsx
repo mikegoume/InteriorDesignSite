@@ -8,7 +8,7 @@ import { useIntroCurtain } from '../hooks/useIntroCurtain';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
 import { useParallax } from '../hooks/useParallax';
-import { PROJECTS, PROJECT_DETAILS, BAND_IMAGE, unsplash, STOCK_PHOTO_IDS, slugify } from '../data/projects';
+import { PROJECTS, PROJECT_DETAILS, unsplash, STOCK_PHOTO_IDS, slugify } from '../data/projects';
 
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -153,8 +153,8 @@ export default function ProjectPage() {
         </div>
       </section>
 
-      <section data-screen-label="Gallery pair" style={{ padding: '60px 34px 70px' }}>
-        <div data-resp="col2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, maxWidth: '52%' }}>
+      <section data-resp="gallerypair" data-screen-label="Gallery pair" style={{ padding: '60px 34px 70px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 40 }}>
+        <div data-resp="col2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, maxWidth: '52%', flex: '0 0 52%' }}>
           <div data-reveal="" style={{ aspectRatio: '3/4', overflow: 'hidden' }} data-card="">
             <div data-zoom="" style={{ width: '100%', height: '100%' }}>
               <img src={gallery[2]} alt={`${project.title} — λεπτομέρεια υλικών`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
@@ -164,6 +164,11 @@ export default function ProjectPage() {
             <div data-zoom="" style={{ width: '100%', height: '100%' }}>
               <img src={gallery[3]} alt={`${project.title} — χώρος ξεκούρασης`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
+          </div>
+        </div>
+        <div data-resp="col3" data-reveal="" style={{ flex: '0 0 24%', aspectRatio: '4/5', overflow: 'hidden' }} data-card="">
+          <div data-zoom="" style={{ width: '100%', height: '100%' }}>
+            <img src={gallery[4]} alt={`${project.title} — φινίρισμα`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </div>
         </div>
       </section>
@@ -213,16 +218,12 @@ export default function ProjectPage() {
             </Link>
           ))}
         </div>
-        <Link to="/" data-reveal="" style={{ display: 'inline-block', marginTop: 34, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', borderBottom: '1px solid rgba(74,66,59,0.35)', paddingBottom: 6 }}>
+        <Link to="/projects" data-reveal="" style={{ display: 'inline-block', marginTop: 34, fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', borderBottom: '1px solid rgba(74,66,59,0.35)', paddingBottom: 6 }}>
           ← Όλα τα έργα
         </Link>
       </section>
 
       <Footer />
-
-      <div data-band="" data-screen-label="Closing image" style={{ position: 'relative', width: '100%', aspectRatio: '32/9', minHeight: 220, overflow: 'hidden', background: '#E7E2DB' }}>
-        <img src={BAND_IMAGE} alt="Κλείσιμο — ατμοσφαιρική λήψη" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-      </div>
     </div>
   );
 }

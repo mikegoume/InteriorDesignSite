@@ -9,7 +9,7 @@ import { useIntroCurtain } from '../hooks/useIntroCurtain';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
 import { useParallax } from '../hooks/useParallax';
-import { HERO_IMAGE, QUOTE_IMAGE, BAND_IMAGE } from '../data/projects';
+import { HERO_IMAGE, QUOTE_IMAGE } from '../data/projects';
 
 export default function ProjectsPage() {
   const curtainRef = useRef(null);
@@ -233,17 +233,7 @@ export default function ProjectsPage() {
 
       <Footer />
 
-      <div
-        data-band=""
-        data-screen-label="Closing image"
-        style={{ position: 'relative', width: '100%', aspectRatio: '32/9', minHeight: 220, overflow: 'hidden', background: '#E7E2DB' }}
-      >
-        <img
-          src={BAND_IMAGE}
-          alt="Κλείσιμο — ατμοσφαιρική λήψη"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-        />
-      </div>
+      
     </div>
   );
 }

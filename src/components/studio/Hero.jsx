@@ -39,7 +39,7 @@ export default function Hero({ torchRef }) {
           <img
             src={STUDIO_HERO_IMAGE}
             alt="Κύρια φωτογραφία — καθιστικό, ζεστό φως"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', }}
           />
           <div
             id="heroTorch"
@@ -91,7 +91,7 @@ export default function Hero({ torchRef }) {
               </p>
               <div style={{ display: 'flex', gap: 10, pointerEvents: 'auto' }}>
                 <Link
-                  to="/"
+                  to="/projects"
                   style={{ padding: '12px 20px', borderRadius: 999, background: '#F4F0EA', color: '#2B2622', fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase' }}
                 >
                   Δείτε τα έργα

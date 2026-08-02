@@ -182,6 +182,8 @@ button {
   [data-resp="lead"] { grid-template-columns: 1fr !important; padding: 44px 16px 34px !important; }
   [data-resp="col1"], [data-resp="col2"] { grid-template-columns: 1fr !important; gap: 14px !important; }
   [data-resp="col1"] [data-narrow] { width: 100% !important; }
+  [data-resp="gallerypair"] { flex-direction: column !important; gap: 14px !important; }
+  [data-resp="gallerypair"] [data-resp="col2"], [data-resp="gallerypair"] [data-resp="col3"] { flex-basis: auto !important; max-width: 100% !important; width: 100% !important; }
   [data-resp="details"] { grid-template-columns: 1fr !important; gap: 26px !important; }
   [data-resp="dgrid"] { grid-template-columns: 1fr 1fr !important; gap: 22px !important; }
   [data-resp="other"] { grid-template-columns: 1fr 1fr !important; gap: 20px !important; }

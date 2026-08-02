@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import {  STUDIO_BAND_IMAGE } from '../data/studio';
 
 const colStyle = {
   display: 'flex',
@@ -11,17 +12,18 @@ const colStyle = {
 
 export default function Footer() {
   const { pathname } = useLocation();
-  const hasContact = pathname === '/' || pathname === '/studio';
-  const onStudio = pathname === '/studio';
+  const hasContact = pathname === '/' || pathname === '/projects';
+  const onStudio = pathname === '/';
 
   return (
-    <footer style={{ background: '#E7E2DB', padding: '80px 26px 0' }}>
+    <footer style={{ background: '#E7E2DB', margin: '80px 26px 26px', borderRadius: 20, overflow:'hidden' }}>
       <div
         data-resp="fgrid"
         style={{
           display: 'grid',
           gridTemplateColumns: '1.4fr 1fr 1fr 1fr',
           gap: 40,
+          padding: 26,
           paddingBottom: 60,
         }}
       >
@@ -54,7 +56,7 @@ export default function Footer() {
             </a>
           ) : (
             <Link
-              to="/studio#contact"
+              to="/#contact"
               style={{
                 display: 'inline-block',
                 marginTop: 26,
@@ -71,10 +73,10 @@ export default function Footer() {
         </div>
         <div style={colStyle}>
           <span style={{ color: '#8A817A' }}>Σελίδες</span>
-          <Link to="/studio">Αρχική</Link>
-          <Link to="/studio">Studio</Link>
-          <Link to="/">Projects</Link>
-          {onStudio ? <a href="#services">Υπηρεσίες</a> : <Link to="/studio#services">Υπηρεσίες</Link>}
+          <Link to="/">Αρχική</Link>
+          <Link to="/">Studio</Link>
+          <Link to="/projects">Projects</Link>
+          {onStudio ? <a href="#services">Υπηρεσίες</a> : <Link to="/#services">Υπηρεσίες</Link>}
         </div>
         <div style={colStyle}>
           <span style={{ color: '#8A817A' }}>Υπηρεσίες</span>
@@ -99,7 +101,7 @@ export default function Footer() {
           justifyContent: 'space-between',
           alignItems: 'center',
           borderTop: '1px solid rgba(74,66,59,0.2)',
-          padding: '18px 0',
+          padding: '18px 26px',
           fontSize: 9.5,
           letterSpacing: '0.13em',
           textTransform: 'uppercase',
@@ -134,6 +136,13 @@ export default function Footer() {
           ))}
         </div>
       </div>
+        <div
+          data-band=""
+          data-screen-label="Closing image"
+          style={{ position: 'relative', width: '100%', aspectRatio: '32/9', minHeight: 220, overflow: 'hidden', background: '#E7E2DB' }}
+        >
+          <img src={STUDIO_BAND_IMAGE} alt="Κλείσιμο — ατμοσφαιρική λήψη" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        </div>
     </footer>
   );
 }

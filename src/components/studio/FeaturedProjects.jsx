@@ -63,7 +63,7 @@ export default function FeaturedProjects() {
       </div>
 
       <div data-reveal="" style={{ textAlign: 'center', marginTop: 64 }}>
-        <Link to="/" style={{ fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase', borderBottom: '1px solid rgba(74,66,59,0.35)', paddingBottom: 6 }}>
+        <Link to="/projects" style={{ fontSize: 10.5, letterSpacing: '0.16em', textTransform: 'uppercase', borderBottom: '1px solid rgba(74,66,59,0.35)', paddingBottom: 6 }}>
           Δείτε περισσότερα έργα
         </Link>
       </div>
