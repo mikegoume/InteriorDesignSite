@@ -3,17 +3,18 @@ import { Link, useParams } from 'react-router-dom';
 import Cursor from '../components/Cursor';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import ComingSoon from './ComingSoon';
+import NotFound from './NotFound';
 import { useIntroCurtain } from '../hooks/useIntroCurtain';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
 import { useParallax } from '../hooks/useParallax';
-import { PROJECTS, PROJECT_DETAILS, unsplash, STOCK_PHOTO_IDS, slugify } from '../data/projects';
+import { PROJECTS, projectPath } from '../data/projects';
+import { BRAND } from '../data/brand';
 
 export default function ProjectPage() {
   const { slug } = useParams();
-  const project = PROJECTS.find((p) => slugify(p.title) === slug);
-  const details = project && PROJECT_DETAILS[slug];
+  const project = PROJECTS.find((p) => p.slug === slug);
+  const details = project?.details;
 
   const curtainRef = useRef(null);
   const pageRef = useRef(null);
@@ -38,14 +39,14 @@ export default function ProjectPage() {
   }, [project]);
 
   if (!project || !details) {
-    return <ComingSoon title="Project" />;
+    return <NotFound />;
   }
 
-  const gallery = details.gallery.map((i) => unsplash(STOCK_PHOTO_IDS[i], 1200));
-  const others = PROJECTS.filter((p) => p.slot !== project.slot).slice(0, 4);
+  const { gallery } = details;
+  const others = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 4);
 
   return (
-    <div ref={pageRef} data-resp="root" lang="el" style={{ width: '100%', background: '#EFEBE5', overflowX: 'clip', cursor: 'none' }}>
+    <div ref={pageRef} data-resp="root" lang="el" style={{ width: '100%', background: 'var(--bg)', overflowX: 'clip', cursor: 'none' }}>
       <div
         id="curtain"
         ref={curtainRef}
@@ -53,7 +54,7 @@ export default function ProjectPage() {
           position: 'fixed',
           inset: 0,
           zIndex: 200,
-          background: '#E7E2DB',
+          background: 'var(--surface)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -61,7 +62,7 @@ export default function ProjectPage() {
           pointerEvents: 'none',
         }}
       >
-        <span style={{ fontSize: 'clamp(22px,3vw,44px)', fontWeight: 300, letterSpacing: '0.14em', color: '#2B2622' }}>interior studio</span>
+        <span style={{ fontSize: 'clamp(22px,3vw,44px)', fontWeight: 300, letterSpacing: '0.14em', color: 'var(--ink-deep)' }}>{BRAND.name}</span>
       </div>
 
       <Cursor />
@@ -71,7 +72,7 @@ export default function ProjectPage() {
         <div style={{ position: 'relative', flex: 1, overflow: 'hidden', borderRadius: 2 }}>
           <div ref={heroImgRef} style={{ position: 'absolute', inset: '-8% 0', willChange: 'transform' }}>
             <img
-              src={unsplash(project.photoId, 2000)}
+              src={project.heroImg}
               alt={`Κύρια φωτογραφία έργου — ${project.title}`}
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
@@ -89,7 +90,7 @@ export default function ProjectPage() {
               ref={heroTitleRef}
               style={{
                 margin: 0,
-                color: '#F4F0EA',
+                color: 'var(--cream)',
                 fontWeight: 300,
                 fontSize: 'clamp(26px,3.4vw,50px)',
                 letterSpacing: '0.005em',
@@ -132,7 +133,7 @@ export default function ProjectPage() {
           <h2 data-reveal="" style={{ margin: '0 0 16px', fontWeight: 300, fontSize: 'clamp(17px,1.9vw,26px)', lineHeight: 1.4, maxWidth: 560, textWrap: 'pretty' }}>
             {details.leadTitle}
           </h2>
-          <p data-reveal="" style={{ margin: 0, fontSize: 12, lineHeight: 1.95, color: '#7A716A', maxWidth: 520 }}>
+          <p data-reveal="" style={{ margin: 0, fontSize: 12, lineHeight: 1.95, color: 'var(--ink-soft)', maxWidth: 520 }}>
             {details.leadText}
           </p>
         </div>
@@ -178,7 +179,7 @@ export default function ProjectPage() {
           Λεπτομέρειες έργου
         </h2>
         <div>
-          <p data-reveal="" style={{ margin: '0 0 26px', fontSize: 12, lineHeight: 1.95, color: '#7A716A', maxWidth: 540 }}>
+          <p data-reveal="" style={{ margin: '0 0 26px', fontSize: 12, lineHeight: 1.95, color: 'var(--ink-soft)', maxWidth: 540 }}>
             {details.description}
           </p>
           <div
@@ -201,7 +202,7 @@ export default function ProjectPage() {
         </h2>
         <div data-resp="other" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 26 }}>
           {others.map((o) => (
-            <Link key={o.slot} data-phost="" to={`/project/${slugify(o.title)}`} data-reveal="" style={{ display: 'block' }}>
+            <Link key={o.slug} data-phost="" to={projectPath(o)} data-reveal="" style={{ display: 'block' }}>
               <div style={{ position: 'relative', aspectRatio: '16/11', overflow: 'hidden' }} data-card="">
                 <div data-zoom="" style={{ position: 'absolute', inset: 0 }}>
                   <img src={o.img} alt={o.ph} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
@@ -231,7 +232,7 @@ export default function ProjectPage() {
 function Stat({ label, value }) {
   return (
     <div>
-      <div style={{ fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#A39A92', marginBottom: 7 }}>{label}</div>
+      <div style={{ fontSize: 9.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginBottom: 7 }}>{label}</div>
       <div style={{ fontSize: 12.5 }}>{value}</div>
     </div>
   );

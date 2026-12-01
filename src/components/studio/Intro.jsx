@@ -20,7 +20,7 @@ export default function Intro() {
           <br />
           με σκοπό
         </h2>
-        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 430, fontSize: 11.5, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7A716A' }}>
+        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 430, fontSize: 11.5, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
           Προσφέρουμε ολοκληρωμένες υπηρεσίες διακόσμησης και σχεδιασμού, προσαρμοσμένες στον χώρο και το γούστο σας.
         </p>
       </div>

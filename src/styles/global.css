@@ -1,7 +1,12 @@
+/* Default palette. The live values come from BRAND.colors in src/data/brand.js and are
+   applied on <html> at startup (main.jsx), so edit colors there, not here — these only
+   cover the first paint before the JS bundle runs. */
 :root {
   --bg: #EFEBE5;
+  --surface: #E7E2DB;
   --ink: #4A423B;
   --ink-strong: #3A342E;
+  --ink-deep: #2B2622;
   --ink-soft: #7A716A;
   --ink-faint: #A39A92;
   --label: #8A817A;
@@ -158,8 +163,40 @@ button {
   animation: arrowLoop .62s cubic-bezier(.5,0,.5,1);
 }
 
+/* Demo badge (DemoBadge.jsx). Sits under the custom cursor (z 190) and under the mobile
+   drawer overlay (z 140); hides the native pointer like the page root does. */
+[data-demo-badge] {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 130;
+  cursor: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(239, 235, 229, 0.86);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--ink-soft);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+[data-demo-badge]:hover { opacity: 1; color: var(--ink-strong); }
+
+[data-demo-note] {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
 @media (max-width: 860px) {
   [data-resp="root"] { cursor: auto !important; }
+  /* A fixed badge would sit on top of buttons while scrolling on a phone, so on small
+     screens it drops into the page flow, centred under the footer. */
+  [data-demo-badge] { position: static !important; display: block !important; width: max-content; max-width: calc(100% - 32px); margin: 0 auto 22px !important; cursor: auto !important; white-space: normal !important; text-align: center; }
   #cursorRing, #cursorDot, #heroTorch { display: none !important; }
   [data-resp="hdr"] { grid-template-columns: 1fr auto !important; padding: 0 16px !important; }
   [data-resp="hdrnav"] { display: none !important; }

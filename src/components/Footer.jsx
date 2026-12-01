@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
-import {  STUDIO_BAND_IMAGE } from '../data/studio';
+import { STUDIO_BAND_IMAGE } from '../data/studio';
+import { BRAND } from '../data/brand';
 
 const colStyle = {
   display: 'flex',
@@ -16,7 +17,7 @@ export default function Footer() {
   const onStudio = pathname === '/';
 
   return (
-    <footer style={{ background: '#E7E2DB', margin: '80px 26px 26px', borderRadius: 20, overflow:'hidden' }}>
+    <footer style={{ background: 'var(--surface)', margin: '80px 26px 26px', borderRadius: 20, overflow:'hidden' }}>
       <div
         data-resp="fgrid"
         style={{
@@ -72,26 +73,33 @@ export default function Footer() {
           )}
         </div>
         <div style={colStyle}>
-          <span style={{ color: '#8A817A' }}>Σελίδες</span>
+          <span style={{ color: 'var(--label)' }}>Σελίδες</span>
           <Link to="/">Αρχική</Link>
           <Link to="/">Studio</Link>
           <Link to="/projects">Projects</Link>
           {onStudio ? <a href="#services">Υπηρεσίες</a> : <Link to="/#services">Υπηρεσίες</Link>}
         </div>
         <div style={colStyle}>
-          <span style={{ color: '#8A817A' }}>Υπηρεσίες</span>
+          <span style={{ color: 'var(--label)' }}>Υπηρεσίες</span>
           <span>Πρόταση διακόσμησης</span>
           <span>Διακόσμηση σαλονιού</span>
           <span>Διακόσμηση δωματίου</span>
         </div>
         <div style={colStyle}>
-          <span style={{ color: '#8A817A' }}>Επικοινωνία</span>
-          <a href="mailto:hello@interiorstudio.gr" style={{ textTransform: 'none', letterSpacing: '0.04em' }}>
-            hello@interiorstudio.gr
+          <span style={{ color: 'var(--label)' }}>Επικοινωνία</span>
+          <a href={`mailto:${BRAND.email}`} style={{ textTransform: 'none', letterSpacing: '0.04em' }}>
+            {BRAND.email}
           </a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-            Instagram
-          </a>
+          {BRAND.phone && (
+            <a href={`tel:${BRAND.phoneHref}`} style={{ letterSpacing: '0.04em' }}>
+              {BRAND.phone}
+            </a>
+          )}
+          {BRAND.social.map((s) => (
+            <a key={s.label} href={s.url} target="_blank" rel="noreferrer">
+              {s.label}
+            </a>
+          ))}
         </div>
       </div>
 
@@ -105,11 +113,13 @@ export default function Footer() {
           fontSize: 9.5,
           letterSpacing: '0.13em',
           textTransform: 'uppercase',
-          color: '#8A817A',
+          color: 'var(--label)',
         }}
       >
-        <span>©2026 interior studio</span>
-        <span>Interior design studio</span>
+        <span>©2026 {BRAND.name}</span>
+        <span>
+          {BRAND.tagline} · {BRAND.city}, {BRAND.region}
+        </span>
       </div>
 
       <div style={{ overflow: 'hidden', padding: '26px 0 10px' }}>
@@ -122,15 +132,15 @@ export default function Footer() {
             fontSize: 'clamp(58px,10vw,150px)',
             fontWeight: 300,
             letterSpacing: '-0.02em',
-            color: '#2B2622',
+            color: 'var(--ink-deep)',
             lineHeight: 0.9,
           }}
         >
           {[0, 1].map((g) => (
             <div key={g} style={{ display: 'flex', gap: 46, width: 'max-content', flex: 'none', paddingRight: 46 }}>
-              <span>interior studio</span>
+              <span>{BRAND.name}</span>
               <span>·</span>
-              <span>interior studio</span>
+              <span>{BRAND.name}</span>
               <span>·</span>
             </div>
           ))}
@@ -139,7 +149,7 @@ export default function Footer() {
         <div
           data-band=""
           data-screen-label="Closing image"
-          style={{ position: 'relative', width: '100%', aspectRatio: '32/9', minHeight: 220, overflow: 'hidden', background: '#E7E2DB' }}
+          style={{ position: 'relative', width: '100%', aspectRatio: '32/9', minHeight: 220, overflow: 'hidden', background: 'var(--surface)' }}
         >
           <img src={STUDIO_BAND_IMAGE} alt="Κλείσιμο — ατμοσφαιρική λήψη" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>

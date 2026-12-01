@@ -7,7 +7,7 @@ export default function Services() {
         <h2 data-reveal="" style={{ margin: '0 0 16px', fontWeight: 300, fontSize: 'clamp(24px,2.6vw,40px)', letterSpacing: '0.01em', textTransform: 'uppercase' }}>
           Οι υπηρεσίες μας
         </h2>
-        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 380, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7A716A' }}>
+        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 380, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
           Από την ιδέα έως την τελευταία λεπτομέρεια.
         </p>
       </div>
@@ -39,7 +39,7 @@ export default function Services() {
             </div>
             <div style={{ flex: 1 }}>
               <h3 style={{ margin: '0 0 8px', fontWeight: 300, fontSize: 'clamp(20px,2.1vw,30px)', letterSpacing: '0.005em' }}>{s.title}</h3>
-              <p style={{ margin: 0, maxWidth: 560, fontSize: 11.5, lineHeight: 1.8, color: '#7A716A' }}>{s.text}</p>
+              <p style={{ margin: 0, maxWidth: 560, fontSize: 11.5, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{s.text}</p>
             </div>
             <a
               href="#contact"

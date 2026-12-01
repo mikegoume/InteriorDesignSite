@@ -7,7 +7,7 @@ export default function Process() {
         <h2 data-reveal="" style={{ margin: '0 0 16px', fontWeight: 300, fontSize: 'clamp(24px,2.6vw,40px)', letterSpacing: '0.01em', textTransform: 'uppercase' }}>
           Ξεκάθαρη διαδικασία
         </h2>
-        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 400, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7A716A' }}>
+        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 400, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
           Συνεργασία σε κάθε βήμα, από το concept στην υλοποίηση.
         </p>
       </div>
@@ -32,7 +32,7 @@ export default function Process() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
-                color: '#F4F0EA',
+                color: 'var(--cream)',
                 fontSize: 9.5,
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
@@ -44,7 +44,7 @@ export default function Process() {
                 {p.tag}
               </span>
             </div>
-            <div style={{ position: 'absolute', left: 20, right: 20, bottom: 20, color: '#F4F0EA', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', left: 20, right: 20, bottom: 20, color: 'var(--cream)', pointerEvents: 'none' }}>
               <div style={{ fontSize: 15, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 8 }}>{p.title}</div>
               <div
                 data-proc-text=""

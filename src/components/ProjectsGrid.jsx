@@ -12,11 +12,11 @@ export default function ProjectsGrid() {
     timersRef.current.forEach(clearTimeout);
     timersRef.current = [];
 
-    const shownIds = new Set(PROJECTS.filter((p) => filter === 'all' || p.cat === filter).map((p) => p.slot));
+    const shownIds = new Set(PROJECTS.filter((p) => filter === 'all' || p.cat === filter).map((p) => p.slug));
 
     if (firstRef.current) {
       firstRef.current = false;
-      setGone(new Set(PROJECTS.filter((p) => !shownIds.has(p.slot)).map((p) => p.slot)));
+      setGone(new Set(PROJECTS.filter((p) => !shownIds.has(p.slug)).map((p) => p.slug)));
       return;
     }
 
@@ -27,9 +27,9 @@ export default function ProjectsGrid() {
     });
 
     PROJECTS.forEach((p) => {
-      if (!shownIds.has(p.slot)) {
+      if (!shownIds.has(p.slug)) {
         const t = setTimeout(() => {
-          setGone((prev) => new Set(prev).add(p.slot));
+          setGone((prev) => new Set(prev).add(p.slug));
         }, 420);
         timersRef.current.push(t);
       }
@@ -53,7 +53,7 @@ export default function ProjectsGrid() {
         </h2>
         <p
           data-reveal=""
-          style={{ margin: '0 auto', maxWidth: 430, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7A716A' }}
+          style={{ margin: '0 auto', maxWidth: 430, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}
         >
           Δείτε το πορτφόλιο μας — μελέτες με ακρίβεια, σκοπό και προσοχή στη λεπτομέρεια.
         </p>
@@ -88,7 +88,7 @@ export default function ProjectsGrid() {
         {PROJECTS.map((p) => {
           const visible = filter === 'all' || p.cat === filter;
           const delay = visible ? (shownIndex++ % 4) * 70 : 0;
-          return <ProjectCard key={p.slot} project={p} hidden={!visible} gone={gone.has(p.slot)} delay={delay} />;
+          return <ProjectCard key={p.slug} project={p} hidden={!visible} gone={gone.has(p.slug)} delay={delay} />;
         })}
       </div>
     </section>

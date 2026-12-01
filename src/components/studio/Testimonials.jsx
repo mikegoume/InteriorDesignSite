@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { STUDIO_TESTIMONIALS } from '../../data/studio';
+import { BRAND, IS_DEMO } from '../../data/brand';
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
@@ -20,11 +21,16 @@ export default function Testimonials() {
   return (
     <section data-screen-label="Testimonial" style={{ padding: '0 26px 110px' }}>
       <div style={{ textAlign: 'center', marginBottom: 52 }}>
+        {IS_DEMO && (
+          <div data-reveal="" data-demo-note="" style={{ marginBottom: 18 }}>
+            {BRAND.demo.testimonialsNote}
+          </div>
+        )}
         <h2 data-reveal="" style={{ margin: '0 0 16px', fontWeight: 300, fontSize: 'clamp(24px,2.6vw,40px)', letterSpacing: '0.01em', textTransform: 'uppercase' }}>
           Τι λένε οι πελάτες μας
         </h2>
-        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 400, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7A716A' }}>
-          Πραγματικές εμπειρίες από χώρους που μας εμπιστεύτηκαν.
+        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 400, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
+          Εμπειρίες από χώρους που μας εμπιστεύτηκαν.
         </p>
       </div>
       <div data-resp="testi" style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 60, alignItems: 'center' }}>
@@ -55,13 +61,13 @@ export default function Testimonials() {
         </div>
         <div>
           <div>
-            <div style={{ letterSpacing: '0.3em', fontSize: 12, color: '#8A817A', marginBottom: 20 }}>★★★★★</div>
+            <div style={{ letterSpacing: '0.3em', fontSize: 12, color: 'var(--label)', marginBottom: 20 }}>★★★★★</div>
             <h3 style={{ margin: '0 0 20px', fontWeight: 300, fontSize: 'clamp(19px,2vw,27px)', lineHeight: 1.35 }}>{current.title}</h3>
-            <p style={{ margin: '0 0 26px', fontSize: 12, lineHeight: 1.95, color: '#7A716A', maxWidth: 520 }}>{current.text}</p>
+            <p style={{ margin: '0 0 26px', fontSize: 12, lineHeight: 1.95, color: 'var(--ink-soft)', maxWidth: 520 }}>{current.text}</p>
             <div style={{ fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', lineHeight: 1.8 }}>
               {current.name}
               <br />
-              <span style={{ color: '#8A817A' }}>{current.role}</span>
+              <span style={{ color: 'var(--label)' }}>{current.role}</span>
             </div>
           </div>
           <div data-tbox-row="" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(132px,1fr))', gap: 10, marginTop: 38 }}>
@@ -89,15 +95,15 @@ export default function Testimonials() {
                   minWidth: 0,
                 }}
               >
-                <span style={{ fontSize: 9, letterSpacing: '0.18em', color: '#A39A92' }}>0{i + 1}</span>
+                <span style={{ fontSize: 9, letterSpacing: '0.18em', color: 'var(--ink-faint)' }}>0{i + 1}</span>
                 <span style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', lineHeight: 1.35 }}>{t.name}</span>
-                <span style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#A39A92', lineHeight: 1.4 }}>{t.role}</span>
+                <span style={{ fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-faint)', lineHeight: 1.4 }}>{t.role}</span>
                 <span style={{ display: 'block', height: 1, width: '100%', background: 'rgba(74,66,59,0.16)', position: 'relative', overflow: 'hidden', marginTop: 2 }}>
                   <span
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      background: '#3A342E',
+                      background: 'var(--ink-strong)',
                       transform: i === active ? 'scaleX(1)' : 'scaleX(0)',
                       transformOrigin: 'left',
                       transition: 'transform .7s cubic-bezier(.16,1,.3,1)',

@@ -4,6 +4,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import MarqueeStrip from '../components/MarqueeStrip';
 import ContactForm from '../components/ContactForm';
+import ContactDetails from '../components/ContactDetails';
 import Hero from '../components/studio/Hero';
 import Intro from '../components/studio/Intro';
 import FeaturedProjects from '../components/studio/FeaturedProjects';
@@ -17,6 +18,7 @@ import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
 import { useHashScroll } from '../hooks/useHashScroll';
 import { STUDIO_MARQUEE_ITEMS, STUDIO_CONTACT_FIELDS } from '../data/studio';
+import { BRAND } from '../data/brand';
 
 export default function StudioPage() {
   const curtainRef = useRef(null);
@@ -29,7 +31,7 @@ export default function StudioPage() {
   useHashScroll();
 
   return (
-    <div ref={pageRef} data-resp="root" lang="el" style={{ width: '100%', background: '#EFEBE5', overflowX: 'clip', cursor: 'none' }}>
+    <div ref={pageRef} data-resp="root" lang="el" style={{ width: '100%', background: 'var(--bg)', overflowX: 'clip', cursor: 'none' }}>
       <div
         id="curtain"
         ref={curtainRef}
@@ -37,7 +39,7 @@ export default function StudioPage() {
           position: 'fixed',
           inset: 0,
           zIndex: 200,
-          background: '#E7E2DB',
+          background: 'var(--surface)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -45,7 +47,7 @@ export default function StudioPage() {
           pointerEvents: 'none',
         }}
       >
-        <span style={{ fontSize: 'clamp(22px,3vw,44px)', fontWeight: 300, letterSpacing: '0.14em', color: '#2B2622' }}>interior studio</span>
+        <span style={{ fontSize: 'clamp(22px,3vw,44px)', fontWeight: 300, letterSpacing: '0.14em', color: 'var(--ink-deep)' }}>{BRAND.name}</span>
       </div>
 
       <Cursor torchRef={torchRef} />
@@ -76,33 +78,13 @@ export default function StudioPage() {
             <br />
             τον χώρο σας
           </h2>
-          <p data-reveal="" style={{ margin: '0 0 40px', maxWidth: 400, fontSize: 12, lineHeight: 1.95, color: '#7A716A' }}>
+          <p data-reveal="" style={{ margin: '0 0 40px', maxWidth: 400, fontSize: 12, lineHeight: 1.95, color: 'var(--ink-soft)' }}>
             Πείτε μας λίγα λόγια για το έργο σας και επικοινωνούμε μαζί σας για ένα πρώτο ραντεβού — δια ζώσης ή online.
           </p>
-          <div
-            data-reveal=""
-            style={{ display: 'flex', flexDirection: 'column', gap: 16, fontSize: 11, letterSpacing: '0.09em', textTransform: 'uppercase', maxWidth: 400 }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(74,66,59,0.2)', paddingTop: 14 }}>
-              <span style={{ color: '#8A817A' }}>Email</span>
-              <a href="mailto:hello@interiorstudio.gr" style={{ textTransform: 'none', letterSpacing: '0.04em' }}>
-                hello@interiorstudio.gr
-              </a>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(74,66,59,0.2)', paddingTop: 14 }}>
-              <span style={{ color: '#8A817A' }}>Instagram</span>
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" style={{ textTransform: 'none', letterSpacing: '0.04em' }}>
-                @interiorstudio
-              </a>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(74,66,59,0.2)', paddingTop: 14 }}>
-              <span style={{ color: '#8A817A' }}>Ώρες</span>
-              <span>Δευ — Σαβ · 10:00—19:00</span>
-            </div>
-          </div>
+          <ContactDetails />
         </div>
         <div data-reveal="">
-          <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8A817A', marginBottom: 26 }}>
+          <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label)', marginBottom: 26 }}>
             Τα στοιχεία σας
           </div>
           <ContactForm fields={STUDIO_CONTACT_FIELDS} />

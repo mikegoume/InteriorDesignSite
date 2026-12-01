@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { BRAND } from '../data/brand';
 
 const ctaStyle = {
   padding: '9px 16px',
@@ -72,7 +73,7 @@ export default function Header() {
           {onStudio ? <a href="#services">Υπηρεσίες</a> : <Link to="/#services">Υπηρεσίες</Link>}
         </nav>
         <Link to="/" style={{ fontSize: 12, letterSpacing: '0.16em' }}>
-          interior studio
+          {BRAND.name}
         </Link>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
           <span data-resp="hdrcta">
@@ -132,8 +133,8 @@ export default function Header() {
           bottom: 0,
           zIndex: 150,
           width: 'min(78vw, 320px)',
-          background: '#EFEBE5',
-          color: '#2B2622',
+          background: 'var(--bg)',
+          color: 'var(--ink-deep)',
           padding: '90px 30px 40px',
           display: 'flex',
           flexDirection: 'column',

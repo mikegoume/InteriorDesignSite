@@ -7,7 +7,7 @@ export default function Expertise() {
         <h2 data-reveal="" style={{ margin: '0 0 16px', fontWeight: 300, fontSize: 'clamp(24px,2.6vw,40px)', letterSpacing: '0.01em', textTransform: 'uppercase' }}>
           Πού ειδικευόμαστε
         </h2>
-        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 400, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#7A716A' }}>
+        <p data-reveal="" style={{ margin: '0 auto', maxWidth: 400, fontSize: 11, lineHeight: 1.9, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
           Σχεδιάζουμε κατοικίες και επαγγελματικούς χώρους.
         </p>
       </div>
@@ -37,17 +37,17 @@ export default function Expertise() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 12,
-                color: '#F4F0EA',
+                color: 'var(--cream)',
                 pointerEvents: 'none',
               }}
             >
-              <span style={{ padding: '11px 18px', background: 'rgba(244,240,234,0.92)', color: '#2B2622', borderRadius: 999, fontSize: 11, letterSpacing: '0.04em' }}>
+              <span style={{ padding: '11px 18px', background: 'rgba(244,240,234,0.92)', color: 'var(--ink-deep)', borderRadius: 999, fontSize: 11, letterSpacing: '0.04em' }}>
                 Δείτε έργα ↗
               </span>
               <div style={{ fontSize: 'clamp(46px,5.6vw,86px)', fontWeight: 200, lineHeight: 1, marginTop: 14 }}>{x.stat}</div>
               <div style={{ fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase' }}>{x.statLabel}</div>
             </div>
-            <div data-exp-label="" style={{ position: 'absolute', left: 30, bottom: 28, color: '#F4F0EA', transition: 'opacity .5s ease', pointerEvents: 'none' }}>
+            <div data-exp-label="" style={{ position: 'absolute', left: 30, bottom: 28, color: 'var(--cream)', transition: 'opacity .5s ease', pointerEvents: 'none' }}>
               <div style={{ fontSize: 'clamp(20px,2.2vw,30px)', letterSpacing: '0.02em', textTransform: 'uppercase', marginBottom: 8 }}>{x.label}</div>
               <div style={{ fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', lineHeight: 1.7, color: 'rgba(244,240,234,0.85)', whiteSpace: 'pre-line' }}>
                 {x.sub}

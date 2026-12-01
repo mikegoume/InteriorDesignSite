@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BRAND, IS_DEMO } from '../data/brand';
 
 const fieldStyle = {
   border: 'none',
@@ -6,7 +7,7 @@ const fieldStyle = {
   background: 'transparent',
   padding: '9px 0',
   fontSize: 13,
-  color: '#3A342E',
+  color: 'var(--ink-strong)',
   outline: 'none',
 };
 
@@ -17,7 +18,7 @@ const labelStyle = {
   fontSize: 9.5,
   letterSpacing: '0.14em',
   textTransform: 'uppercase',
-  color: '#8A817A',
+  color: 'var(--label)',
 };
 
 const DEFAULT_FIELDS = [
@@ -46,7 +47,7 @@ export default function ContactForm({ fields = DEFAULT_FIELDS }) {
         f.type === 'heading' ? (
           <div
             key={f.key}
-            style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8A817A', margin: '22px 0 4px' }}
+            style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label)', margin: '22px 0 4px' }}
           >
             {f.label}
           </div>
@@ -73,8 +74,8 @@ export default function ContactForm({ fields = DEFAULT_FIELDS }) {
           marginTop: 10,
           appearance: 'none',
           border: 'none',
-          background: '#3A342E',
-          color: '#F4F0EA',
+          background: 'var(--ink-strong)',
+          color: 'var(--cream)',
           padding: 16,
           borderRadius: 2,
           fontSize: 9.5,
@@ -83,8 +84,13 @@ export default function ContactForm({ fields = DEFAULT_FIELDS }) {
           transition: 'background .4s ease',
         }}
       >
-        {sent ? 'Εστάλη ✓' : 'Αποστολή'}
+        {sent ? (IS_DEMO ? 'Demo — δεν εστάλη' : 'Εστάλη ✓') : 'Αποστολή'}
       </button>
+      <div role="status" aria-live="polite">
+        {sent && IS_DEMO && (
+          <p style={{ margin: 0, fontSize: 11, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{BRAND.demo.formNote}</p>
+        )}
+      </div>
     </div>
   );
 }

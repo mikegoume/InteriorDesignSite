@@ -1,9 +1,4 @@
-const DEFAULT_ITEMS = [
-  '30+ ολοκληρωμένα έργα',
-  '3 χρόνια εμπειρίας',
-  'κατοικίες & επαγγελματικοί χώροι',
-  '100% ικανοποιημένοι πελάτες',
-];
+import { PORTFOLIO_MARQUEE_ITEMS } from '../data/projects';
 
 function StatsGroup({ groupKey, items }) {
   return (
@@ -18,7 +13,7 @@ function StatsGroup({ groupKey, items }) {
   );
 }
 
-export default function MarqueeStrip({ items = DEFAULT_ITEMS, duration = 38, borderTop = false }) {
+export default function MarqueeStrip({ items = PORTFOLIO_MARQUEE_ITEMS, duration = 38, borderTop = false }) {
   return (
     <div
       style={{

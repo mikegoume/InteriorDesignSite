@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { slugify } from '../data/projects';
+import { projectPath } from '../data/projects';
 
 export default function ProjectCard({ project, hidden, gone, delay }) {
   const className = [hidden ? 'out' : '', gone ? 'gone' : ''].filter(Boolean).join(' ');
@@ -9,7 +9,7 @@ export default function ProjectCard({ project, hidden, gone, delay }) {
       data-pcard=""
       data-phost=""
       data-cat={project.cat}
-      to={`/project/${slugify(project.title)}`}
+      to={projectPath(project)}
       className={className}
       style={{ transitionDelay: `${delay}ms` }}
     >
@@ -28,7 +28,7 @@ export default function ProjectCard({ project, hidden, gone, delay }) {
           <div data-ptitle="" style={{ fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
             {project.title}
           </div>
-          <div style={{ marginTop: 7, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#A39A92', lineHeight: 1.7 }}>
+          <div style={{ marginTop: 7, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--ink-faint)', lineHeight: 1.7 }}>
             {project.cats}
             <br />
             {project.place}

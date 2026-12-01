@@ -76,7 +76,7 @@ export default function Hero({ torchRef }) {
               alignItems: 'flex-end',
               justifyContent: 'space-between',
               gap: 48,
-              color: '#F4F0EA',
+              color: 'var(--cream)',
               pointerEvents: 'none',
             }}
           >
@@ -92,7 +92,7 @@ export default function Hero({ torchRef }) {
               <div style={{ display: 'flex', gap: 10, pointerEvents: 'auto' }}>
                 <Link
                   to="/projects"
-                  style={{ padding: '12px 20px', borderRadius: 999, background: '#F4F0EA', color: '#2B2622', fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase' }}
+                  style={{ padding: '12px 20px', borderRadius: 999, background: 'var(--cream)', color: 'var(--ink-deep)', fontSize: 9.5, letterSpacing: '0.16em', textTransform: 'uppercase' }}
                 >
                   Δείτε τα έργα
                 </Link>

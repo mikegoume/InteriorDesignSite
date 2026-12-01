@@ -5,11 +5,13 @@ import Footer from '../components/Footer';
 import MarqueeStrip from '../components/MarqueeStrip';
 import ProjectsGrid from '../components/ProjectsGrid';
 import ContactForm from '../components/ContactForm';
+import ContactDetails from '../components/ContactDetails';
 import { useIntroCurtain } from '../hooks/useIntroCurtain';
 import { useSmoothScroll } from '../hooks/useSmoothScroll';
 import { useReveal } from '../hooks/useReveal';
 import { useParallax } from '../hooks/useParallax';
 import { HERO_IMAGE, QUOTE_IMAGE } from '../data/projects';
+import { BRAND } from '../data/brand';
 
 export default function ProjectsPage() {
   const curtainRef = useRef(null);
@@ -38,7 +40,7 @@ export default function ProjectsPage() {
       ref={pageRef}
       data-resp="root"
       lang="el"
-      style={{ width: '100%', background: '#EFEBE5', overflowX: 'clip', cursor: 'none' }}
+      style={{ width: '100%', background: 'var(--bg)', overflowX: 'clip', cursor: 'none' }}
     >
       <div
         id="curtain"
@@ -47,7 +49,7 @@ export default function ProjectsPage() {
           position: 'fixed',
           inset: 0,
           zIndex: 200,
-          background: '#E7E2DB',
+          background: 'var(--surface)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -55,8 +57,8 @@ export default function ProjectsPage() {
           pointerEvents: 'none',
         }}
       >
-        <span style={{ fontSize: 'clamp(22px,3vw,44px)', fontWeight: 300, letterSpacing: '0.14em', color: '#2B2622' }}>
-          interior studio
+        <span style={{ fontSize: 'clamp(22px,3vw,44px)', fontWeight: 300, letterSpacing: '0.14em', color: 'var(--ink-deep)' }}>
+          {BRAND.name}
         </span>
       </div>
 
@@ -100,7 +102,7 @@ export default function ProjectsPage() {
               ref={heroTitleRef}
               style={{
                 margin: 0,
-                color: '#F4F0EA',
+                color: 'var(--cream)',
                 fontWeight: 300,
                 fontSize: 'clamp(28px,4.4vw,62px)',
                 letterSpacing: '0.06em',
@@ -140,7 +142,7 @@ export default function ProjectsPage() {
               pointerEvents: 'none',
             }}
           />
-          <div style={{ position: 'relative', color: '#F4F0EA', maxWidth: 460, pointerEvents: 'none' }}>
+          <div style={{ position: 'relative', color: 'var(--cream)', maxWidth: 460, pointerEvents: 'none' }}>
             <div style={{ fontSize: 'clamp(14px,1.5vw,20px)', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.5 }}>
               «Ο χώρος πρέπει να μιλάει για τον χρόνο και τον τόπο του, αλλά να αντέχει στον χρόνο.»
             </div>
@@ -154,8 +156,8 @@ export default function ProjectsPage() {
               style={{
                 padding: '12px 20px',
                 borderRadius: 999,
-                background: '#F4F0EA',
-                color: '#2B2622',
+                background: 'var(--cream)',
+                color: 'var(--ink-deep)',
                 fontSize: 9.5,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
@@ -170,7 +172,7 @@ export default function ProjectsPage() {
                 padding: '12px 20px',
                 borderRadius: 999,
                 border: '1px solid rgba(244,240,234,0.6)',
-                color: '#F4F0EA',
+                color: 'var(--cream)',
                 fontSize: 9.5,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
@@ -198,33 +200,13 @@ export default function ProjectsPage() {
             <br />
             το έργο σας
           </h2>
-          <p data-reveal="" style={{ margin: '0 0 40px', maxWidth: 400, fontSize: 12, lineHeight: 1.95, color: '#7A716A' }}>
+          <p data-reveal="" style={{ margin: '0 0 40px', maxWidth: 400, fontSize: 12, lineHeight: 1.95, color: 'var(--ink-soft)' }}>
             Κάθε συνεργασία ξεκινά με μια κουβέντα. Πείτε μας λίγα λόγια για τον χώρο, το ύφος και το χρονοδιάγραμμα σας.
           </p>
-          <div
-            data-reveal=""
-            style={{ display: 'flex', flexDirection: 'column', gap: 16, fontSize: 11, letterSpacing: '0.09em', textTransform: 'uppercase', maxWidth: 400 }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(74,66,59,0.2)', paddingTop: 14 }}>
-              <span style={{ color: '#8A817A' }}>Email</span>
-              <a href="mailto:hello@interiorstudio.gr" style={{ textTransform: 'none', letterSpacing: '0.04em' }}>
-                hello@interiorstudio.gr
-              </a>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(74,66,59,0.2)', paddingTop: 14 }}>
-              <span style={{ color: '#8A817A' }}>Instagram</span>
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" style={{ textTransform: 'none', letterSpacing: '0.04em' }}>
-                @interiorstudio
-              </a>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '1px solid rgba(74,66,59,0.2)', paddingTop: 14 }}>
-              <span style={{ color: '#8A817A' }}>Ώρες</span>
-              <span>Δευ — Σαβ · 10:00—19:00</span>
-            </div>
-          </div>
+          <ContactDetails />
         </div>
         <div data-reveal="">
-          <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#8A817A', marginBottom: 26 }}>
+          <div style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--label)', marginBottom: 26 }}>
             Τα στοιχεία σας
           </div>
           <ContactForm />
